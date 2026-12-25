@@ -1,4 +1,4 @@
-# nepse-utils
+# nepse-toolkit
 
 Zero-dependency TypeScript and JavaScript utilities for the **Nepal Stock Exchange (NEPSE)**.
 
@@ -17,7 +17,7 @@ Built and maintained by [Nepali Sharemarket](https://www.nepalisharemarket.com) 
 ## Installation
 
 ```bash
-npm install nepse-utils
+npm install nepse-toolkit
 ```
 
 ## Quick Start
@@ -25,7 +25,7 @@ npm install nepse-utils
 ### Buy & Sell Share Calculator (SEBON 2026)
 
 ```ts
-import { calculateBuy, calculateSell } from "nepse-utils";
+import { calculateBuy, calculateSell } from "nepse-toolkit";
 
 const buy = calculateBuy({ quantity: 100, price: 500 });
 // {
@@ -51,7 +51,7 @@ const sell = calculateSell({
 ### WACC Calculator
 
 ```ts
-import { calculateWacc } from "nepse-utils";
+import { calculateWacc } from "nepse-toolkit";
 
 const wacc = calculateWacc([
   { quantity: 10, price: 100, type: "ipo" },
@@ -64,7 +64,7 @@ const wacc = calculateWacc([
 ### Bonus & Right Share Price Adjustment
 
 ```ts
-import { adjustBonusPrice, adjustRightPrice, adjustCombinedPrice } from "nepse-utils";
+import { adjustBonusPrice, adjustRightPrice, adjustCombinedPrice } from "nepse-toolkit";
 
 adjustBonusPrice(1000, 25);           // 800
 adjustRightPrice(500, 100);           // 300
@@ -74,7 +74,7 @@ adjustCombinedPrice(600, 20, 50);     // 382.35
 ### NEPSE Circuit Limits (`±15%` Stock & `±5% / ±8%` Index)
 
 ```ts
-import { calculateCircuitLimits, calculateIndexCircuitBreakers } from "nepse-utils";
+import { calculateCircuitLimits, calculateIndexCircuitBreakers } from "nepse-toolkit";
 
 calculateCircuitLimits(1000);
 // { previousClose: 1000, upperLimit: 1150, lowerLimit: 850, orderUpperLimit: 1020, orderLowerLimit: 980 }
@@ -86,7 +86,7 @@ calculateIndexCircuitBreakers(2600);
 ### All 92 Verified NEPSE Brokers & TMS Login URLs
 
 ```ts
-import { getBroker, getBrokerTmsUrl, listBrokers, searchBrokers } from "nepse-utils";
+import { getBroker, getBrokerTmsUrl, listBrokers, searchBrokers } from "nepse-toolkit";
 
 getBrokerTmsUrl(58);      // "https://x.naasasecurities.com.np/login"
 getBrokerTmsUrl(49);      // "https://tms49.nepsetms.com.np/login"
@@ -112,7 +112,7 @@ searchBrokers("naasa");     // Search by code, name, host, platform, or alias
 ### NPR Formatting & Market Session
 
 ```ts
-import { formatNPR, formatNepaliUnits, isNepseTradingDay, getNepseMarketSession } from "nepse-utils";
+import { formatNPR, formatNepaliUnits, isNepseTradingDay, getNepseMarketSession } from "nepse-toolkit";
 
 formatNPR(1234567.5);              // "Rs. 12,34,567.50"
 formatNepaliUnits(2_450_000_000);  // "Rs. 2.45 Arba"
