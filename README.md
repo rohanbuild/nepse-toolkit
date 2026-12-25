@@ -1,5 +1,9 @@
 # nepse-toolkit
 
+[![npm version](https://img.shields.io/npm/v/nepse-toolkit.svg)](https://www.npmjs.com/package/nepse-toolkit)
+[![npm downloads](https://img.shields.io/npm/dm/nepse-toolkit.svg)](https://www.npmjs.com/package/nepse-toolkit)
+[![license](https://img.shields.io/npm/l/nepse-toolkit.svg)](./LICENSE)
+
 Zero-dependency TypeScript and JavaScript utilities for the **Nepal Stock Exchange (NEPSE)**.
 
 Built and maintained by [Nepali Sharemarket](https://www.nepalisharemarket.com) — use the live web version at [nepalisharemarket.com/share-calculator-nepal](https://www.nepalisharemarket.com/share-calculator-nepal) and the verified broker directory at [nepalisharemarket.com/tms-login](https://www.nepalisharemarket.com/tms-login).

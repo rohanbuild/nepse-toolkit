@@ -48,10 +48,10 @@
   "homepage": "https://www.nepalisharemarket.com/share-calculator-nepal",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/rohanbuild/nepse-utils.git"
+    "url": "git+https://github.com/rohanbuild/nepse-toolkit.git"
   },
   "bugs": {
-    "url": "https://github.com/rohanbuild/nepse-utils/issues"
+    "url": "https://github.com/rohanbuild/nepse-toolkit/issues"
   },
   "author": {
     "name": "Rohan Poudel",
