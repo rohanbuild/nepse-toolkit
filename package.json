@@ -1,0 +1,68 @@
+{
+  "name": "nepse-utils",
+  "version": "1.0.0",
+  "description": "Zero-dependency TypeScript/JavaScript utilities for Nepal Stock Exchange (NEPSE): SEBON 2026 buy/sell/WACC/CGT calculator, bonus & right share price adjustment, ±15% circuit limits, NPR formatting, and all 92 verified NEPSE broker TMS/ATrad portals.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "prepublishOnly": "npm run typecheck && npm run build && npm test"
+  },
+  "keywords": [
+    "nepse",
+    "nepal",
+    "nepal-stock-exchange",
+    "share-calculator",
+    "sebon",
+    "tms",
+    "atrad",
+    "wacc",
+    "cgt",
+    "brokers",
+    "floorsheet",
+    "npr",
+    "stock-market",
+    "fintech"
+  ],
+  "homepage": "https://www.nepalisharemarket.com/share-calculator-nepal",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rohanbuild/nepse-utils.git"
+  },
+  "bugs": {
+    "url": "https://github.com/rohanbuild/nepse-utils/issues"
+  },
+  "author": {
+    "name": "Rohan Poudel",
+    "url": "https://poudelrohan.com.np"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "tsup": "^8.4.0",
+    "typescript": "^5.8.2"
+  }
+}
