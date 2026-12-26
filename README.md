@@ -125,24 +125,78 @@ isNepseTradingDay();               // true on Monday–Friday (NPT)
 getNepseMarketSession();           // "pre-open" | "continuous" | "closed"
 ```
 
-## Free Live NEPSE Market Data API
+## Free NEPSE API — Live Nepal Stock Exchange Data
 
-Need **live NEPSE index, stock prices, top movers, and company fundamentals (EPS, P/E, ROE, 52-week range, dividends)** over HTTP JSON?
+Access NEPSE indices, stock prices, market turnover, top movers, listed companies, and individual stock fundamentals (EPS, P/E, Book Value, PBV, ROE, dividend history) through a **free cached REST API** for eligible public websites.
 
-Use the **Free Live NEPSE Market Data API** at **[dev.nepalisharemarket.com](https://dev.nepalisharemarket.com)**:
+- **Official Developer Portal & API Docs:** [https://dev.nepalisharemarket.com](https://dev.nepalisharemarket.com)
+- **Live Working Demo:** [https://nepse.poudelrohan.com.np](https://nepse.poudelrohan.com.np)
 
-```bash
-# Market summary (NEPSE index, turnover, breadth & top movers)
-curl -H "x-api-key: YOUR_API_KEY" \
-  "https://www.nepalisharemarket.com/api/v1/nepse/live?view=summary"
+### Authentication, Caching & Free-Tier Rules
+- **Header:** `x-api-key: YOUR_API_KEY` (instant activation via [dev.nepalisharemarket.com](https://dev.nepalisharemarket.com))
+- **Rate Limit:** 30 requests / minute per API key
+- **Data Freshness & Caching:** Live market endpoints are cached for **45 seconds**; company fundamentals & dividend history are cached for **30 minutes** (sourced from official Nepal Stock Exchange / CDSC feeds; informational use only).
+- **Eligibility & Attribution:** Free for live, public websites displaying a visible, crawlable `dofollow` attribution link (`Data by Nepali Sharemarket` → `https://www.nepalisharemarket.com`). Localhost and GitHub repo URLs are not eligible for free production keys.
 
-# Company fundamentals & dividend history
-curl -H "x-api-key: YOUR_API_KEY" \
-  "https://www.nepalisharemarket.com/api/v1/nepse/company?symbol=NABIL"
+### JavaScript / Node.js Example
+
+```js
+const res = await fetch(
+  "https://www.nepalisharemarket.com/api/v1/nepse/company?symbol=NABIL",
+  { headers: { "x-api-key": process.env.NSM_API_KEY } }
+);
+const { company } = await res.json();
+console.log(company.symbol, company.ltp, company.fundamentals.peRatio);
 ```
 
-- Public API Docs: [dev.nepalisharemarket.com](https://dev.nepalisharemarket.com)
-- Live Demo: [nepse.poudelrohan.com.np](https://nepse.poudelrohan.com.np)
+### Python Example
+
+```python
+import os, requests
+
+res = requests.get(
+    "https://www.nepalisharemarket.com/api/v1/nepse/live",
+    params={"view": "summary"},
+    headers={"x-api-key": os.environ["NSM_API_KEY"]},
+    timeout=10,
+)
+data = res.json()
+print(data["marketStatus"], data["nepseIndex"])
+```
+
+### Sample JSON Response (`GET /api/v1/nepse/company?symbol=NABIL`, as of Dec 23, 2026)
+
+```json
+{
+  "ok": true,
+  "cached": true,
+  "company": {
+    "symbol": "NABIL",
+    "name": "Nabil Bank Limited",
+    "sector": "Commercial Banks",
+    "ltp": 555,
+    "change": 3.5,
+    "changePercent": 0.63,
+    "turnover": 21432655.7,
+    "marketCap": 157674658065,
+    "fundamentals": {
+      "eps": 33.89,
+      "peRatio": 16.38,
+      "bookValue": 233.9,
+      "pbv": 2.37,
+      "roe": 13.99,
+      "reportPeriod": "083/084 · q1"
+    },
+    "latestDividend": {
+      "fiscalYear": "2082/83",
+      "bonus": 5,
+      "cash": 10.8,
+      "total": 15.8,
+      "bookClosureDate": "2026-09-30"
+    }
+  }
+}
+```
 
 ## Related Tools & Open Data
 
