@@ -10,7 +10,7 @@ Built and maintained by [Nepali Sharemarket](https://www.nepalisharemarket.com) 
 
 ## Features
 
-- **SEBON 2026 Share Calculator** — exact equity brokerage slabs (0.36% to 0.24%, Rs. 10 minimum), 0.015% SEBON fee, Rs. 25 DP charge, and Capital Gains Tax (5% long-term, 7.5% short-term, 10% institutional).
+- **SEBON 2026 Share Calculator** — exact equity brokerage slabs (0.36% to 0.24%, Rs. 10 minimum), 0.015% SEBON fee, Rs. 25 DP charge, and Capital Gains Tax (5% short-term ≤365d, 3.75% long-term >365d per Sep 22, 2026 Nepal Gazette, 10% institutional).
 - **WACC Calculator** — weighted average cost across secondary purchases, IPO/FPO allotments, right shares, and bonus shares.
 - **Bonus & Right Price Adjustments** — post-book-close adjusted share price helpers.
 - **NEPSE Circuit Limits** — `±15%` daily stock circuit, `±2%` per-order price band, and `±5% / ±8%` NEPSE Index circuit breakers.
@@ -48,7 +48,7 @@ const sell = calculateSell({
   sellPrice: 600,
   wacc: buy.costPerShare,
   investorType: "individual", // "individual" | "institutional"
-  holdingTerm: "short_term",  // "short_term" (7.5%) | "long_term" (5%)
+  holdingTerm: "short_term",  // "short_term" (5%, <=365d) | "long_term" (3.75%, >365d)
 });
 ```
 

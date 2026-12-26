@@ -58,7 +58,7 @@ test("calculateBuy computes exact NEPSE buy breakdown", () => {
   assert.equal(res.costPerShare, 502.13);
 });
 
-test("calculateSell applies 7.5% short-term, 5% long-term, and 10% institutional CGT", () => {
+test("calculateSell applies 5% short-term, 3.75% long-term, and 10% institutional CGT (Sep 2026)", () => {
   const shortTerm = calculateSell({
     quantity: 100,
     sellPrice: 600,
@@ -66,7 +66,7 @@ test("calculateSell applies 7.5% short-term, 5% long-term, and 10% institutional
     holdingTerm: "short_term",
   });
   assert.equal(shortTerm.grossAmount, 60_000);
-  assert.equal(shortTerm.cgtRate, 0.075);
+  assert.equal(shortTerm.cgtRate, 0.05);
   assert.ok(shortTerm.capitalGainsTax > 0);
   assert.ok(shortTerm.netProfit > 0);
 
@@ -76,7 +76,7 @@ test("calculateSell applies 7.5% short-term, 5% long-term, and 10% institutional
     wacc: 502.13,
     holdingTerm: "long_term",
   });
-  assert.equal(longTerm.cgtRate, 0.05);
+  assert.equal(longTerm.cgtRate, 0.0375);
   assert.ok(longTerm.netProfit > shortTerm.netProfit);
 
   const institutional = calculateSell({

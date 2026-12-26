@@ -16,8 +16,8 @@ export const BROKER_COMMISSION_SLABS = [
 ] as const;
 
 export const CGT_RATES = {
-  short_term: 0.075, // 7.5% — individual holding < 365 days
-  long_term: 0.05, // 5.0% — individual holding >= 365 days
+  short_term: 0.05, // 5.0% — resident individual holding <= 365 days (Nepal Gazette Sep 22, 2026)
+  long_term: 0.0375, // 3.75% — resident individual holding > 365 days (Nepal Gazette Sep 22, 2026)
   institutional: 0.1, // 10.0% — institutional investor
 } as const;
 

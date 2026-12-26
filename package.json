@@ -1,6 +1,6 @@
 {
   "name": "nepse-toolkit",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Zero-dependency TypeScript/JavaScript utilities for Nepal Stock Exchange (NEPSE): SEBON 2026 buy/sell/WACC/CGT calculator, bonus & right share price adjustment, ±15% circuit limits, NPR formatting, and all 92 verified NEPSE broker TMS/ATrad portals.",
   "type": "module",
   "main": "./dist/index.cjs",
