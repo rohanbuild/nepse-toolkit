@@ -1,6 +1,6 @@
 /**
  * Nepali Rupee (NPR) formatting and NEPSE market session utilities
- * (Asia/Kathmandu UTC+5:45, Sunday–Thursday trading schedule).
+ * (Asia/Kathmandu UTC+5:45, Monday–Friday trading schedule as of April 2026).
  */
 
 export interface FormatNPROptions {
@@ -88,18 +88,19 @@ function toNptParts(date: Date): { dayOfWeek: number; minutesOfDay: number } {
 
 /**
  * Returns `true` if the given Date falls on a standard NEPSE trading weekday
- * (Sunday through Thursday in Nepal Time, UTC+5:45). Does not account for public holidays.
+ * (Monday through Friday in Nepal Time, UTC+5:45; closed Saturday & Sunday since April 2026).
+ * Does not account for Nepal public holidays.
  */
 export function isNepseTradingDay(date: Date = new Date()): boolean {
   const { dayOfWeek } = toNptParts(date);
-  return dayOfWeek >= 0 && dayOfWeek <= 4;
+  return dayOfWeek >= 1 && dayOfWeek <= 5;
 }
 
 /**
  * Returns the standard NEPSE market session for a given Date in Nepal Time (UTC+5:45):
- * - `"pre-open"`: Sunday–Thursday, 10:30 AM – 10:45 AM NPT
- * - `"continuous"`: Sunday–Thursday, 11:00 AM – 3:00 PM NPT
- * - `"closed"`: Outside trading hours or Friday/Saturday
+ * - `"pre-open"`: Monday–Friday, 10:30 AM – 10:45 AM NPT
+ * - `"continuous"`: Monday–Friday, 11:00 AM – 3:00 PM NPT
+ * - `"closed"`: Outside trading hours or Saturday/Sunday
  */
 export function getNepseMarketSession(
   date: Date = new Date()

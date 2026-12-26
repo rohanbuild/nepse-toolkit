@@ -15,7 +15,7 @@ Built and maintained by [Nepali Sharemarket](https://www.nepalisharemarket.com) 
 - **Bonus & Right Price Adjustments** — post-book-close adjusted share price helpers.
 - **NEPSE Circuit Limits** — `±15%` daily stock circuit, `±2%` per-order price band, and `±5% / ±8%` NEPSE Index circuit breakers.
 - **92 Verified NEPSE Brokers** — complete directory with official NEPSE TMS, ATrad OMS, Naasa X, and NSD login URLs.
-- **NPR Formatting & Market Hours** — Nepali/Indian comma grouping, Arba/Crore/Lakh units, and Sunday–Thursday (UTC+5:45) NEPSE session helpers.
+- **NPR Formatting & Market Hours** — Nepali/Indian comma grouping, Arba/Crore/Lakh units, and Monday–Friday (UTC+5:45) NEPSE session helpers.
 - **Zero runtime dependencies** — ships dual ESM + CommonJS builds with full TypeScript definitions.
 
 ## Installation
@@ -121,9 +121,28 @@ import { formatNPR, formatNepaliUnits, isNepseTradingDay, getNepseMarketSession 
 formatNPR(1234567.5);              // "Rs. 12,34,567.50"
 formatNepaliUnits(2_450_000_000);  // "Rs. 2.45 Arba"
 formatNepaliUnits(15_000_000);     // "Rs. 1.50 Crore"
-isNepseTradingDay();               // true on Sunday–Thursday (NPT)
+isNepseTradingDay();               // true on Monday–Friday (NPT)
 getNepseMarketSession();           // "pre-open" | "continuous" | "closed"
 ```
+
+## Free Live NEPSE Market Data API
+
+Need **live NEPSE index, stock prices, top movers, and company fundamentals (EPS, P/E, ROE, 52-week range, dividends)** over HTTP JSON?
+
+Use the **Free Live NEPSE Market Data API** at **[dev.nepalisharemarket.com](https://dev.nepalisharemarket.com)**:
+
+```bash
+# Market summary (NEPSE index, turnover, breadth & top movers)
+curl -H "x-api-key: YOUR_API_KEY" \
+  "https://www.nepalisharemarket.com/api/v1/nepse/live?view=summary"
+
+# Company fundamentals & dividend history
+curl -H "x-api-key: YOUR_API_KEY" \
+  "https://www.nepalisharemarket.com/api/v1/nepse/company?symbol=NABIL"
+```
+
+- Public API Docs: [dev.nepalisharemarket.com](https://dev.nepalisharemarket.com)
+- Live Demo: [nepse.poudelrohan.com.np](https://nepse.poudelrohan.com.np)
 
 ## Related Tools & Open Data
 

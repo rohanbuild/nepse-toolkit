@@ -157,18 +157,18 @@ test("NPR formatting and Nepali units", () => {
   assert.equal(formatNepaliUnits(350_000), "Rs. 3.50 Lakh");
 });
 
-test("NEPSE trading days and market sessions (UTC+5:45)", () => {
-  // Sunday 2026-12-20 11:30 NPT = 05:45 UTC
-  const sundayOpen = new Date("2026-12-20T05:45:00Z");
-  assert.equal(isNepseTradingDay(sundayOpen), true);
-  assert.equal(getNepseMarketSession(sundayOpen), "continuous");
+test("NEPSE trading days and market sessions (UTC+5:45, Mon–Fri)", () => {
+  // Monday 2026-12-21 11:30 NPT = 05:45 UTC
+  const mondayOpen = new Date("2026-12-21T05:45:00Z");
+  assert.equal(isNepseTradingDay(mondayOpen), true);
+  assert.equal(getNepseMarketSession(mondayOpen), "continuous");
 
-  // Sunday 10:35 NPT = 04:50 UTC
-  const sundayPreOpen = new Date("2026-12-20T04:50:00Z");
-  assert.equal(getNepseMarketSession(sundayPreOpen), "pre-open");
+  // Monday 10:35 NPT = 04:50 UTC
+  const mondayPreOpen = new Date("2026-12-21T04:50:00Z");
+  assert.equal(getNepseMarketSession(mondayPreOpen), "pre-open");
 
-  // Friday 2026-12-25 12:00 NPT = 06:15 UTC (market closed Fri & Sat)
-  const friday = new Date("2026-12-25T06:15:00Z");
-  assert.equal(isNepseTradingDay(friday), false);
-  assert.equal(getNepseMarketSession(friday), "closed");
+  // Sunday 2026-12-20 12:00 NPT = 06:15 UTC (market closed Sat & Sun)
+  const sunday = new Date("2026-12-20T06:15:00Z");
+  assert.equal(isNepseTradingDay(sunday), false);
+  assert.equal(getNepseMarketSession(sunday), "closed");
 });
